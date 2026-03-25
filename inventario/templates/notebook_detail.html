@@ -1,0 +1,30 @@
+<!-- Detail view for a single notebook -->
+{% extends 'base.html' %}
+{% block contenido %}
+<div class='card shadow-sm'>
+    <div class='card-body'>
+        <h2 class='card-title mb-3'>Detalles del Notebook</h2>
+        <div class='row'>
+            <div class='col-md-6'>
+                <p><strong>Código:</strong> {{ notebook.codigo }}</p>
+                <p><strong>Marca:</strong> {{ notebook.marca }}</p>
+                <p><strong>Modelo:</strong> {{ notebook.modelo }}</p>
+            </div>
+            <div class='col-md-6'>
+                <p><strong>Estado:</strong> {{ notebook.get_estado_display }}</p>
+                <p><strong>Disponible:</strong>
+                    {% if notebook.disponible %}
+                    <span class='badge bg-success'>Sí</span>
+                    {% else %}
+                    <span class='badge bg-danger'>No</span>
+                    {% endif %}
+                </p>
+                <p><strong>Fecha de Registro:</strong> {{ notebook.fecha_registro|date:"d/m/Y H:i" }}</p>
+            </div>
+        </div>
+        <a href='{% url "notebook_list" %}' class='btn btn-secondary'>Volver al listado</a>
+        <a href='{% url "notebook_update" notebook.pk %}' class='btn btn-warning'>Editar</a>
+        <a href='{% url "notebook_delete" notebook.pk %}' class='btn btn-danger'>Eliminar</a>
+    </div>
+</div>
+{% endblock %}

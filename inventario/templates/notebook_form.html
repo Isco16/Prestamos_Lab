@@ -1,0 +1,39 @@
+<!-- Paso 16: crear la plantilla del formulario -->
+{% extends 'base.html' %}
+{% block contenido %}
+<div class='row justify-content-center'>
+    <div class='col-md-8 col-lg-6'>
+        <div class='card shadow-sm'>
+            <div class='card-body'>
+                <h2 class='card-title mb-4'>Formulario de notebook</h2>
+                <form method='post'>
+                    {% csrf_token %}
+                    <div class='mb-3'>
+                        <label for='{{ form.codigo.id_for_label }}' class='formlabel'>Código</label>{{ form.codigo }}
+                    </div>
+                    <div class='mb-3'>
+                        <label for='{{ form.marca.id_for_label }}' class='formlabel'>Marca</label>
+                        {{ form.marca }}
+                    </div>
+                    <div class='mb-3'>
+                        <label for='{{ form.modelo.id_for_label }}' class='formlabel'>Modelo</label>
+                        {{ form.modelo }}
+                    </div>
+                    <div class='mb-3'>
+                        <label for='{{ form.estado.id_for_label }}' class='formlabel'>Estado</label>
+                        {{ form.estado }}
+                    </div>
+                    <div class='form-check mb-3'>
+                        {{ form.disponible }}
+                        <label for='{{ form.disponible.id_for_label }}' class='formcheck-label'>
+                            Disponible
+                        </label>
+                    </div>
+                    <button type='submit' class='btn btn-success'>Guardar</button>
+                    <a href='{% url "notebook_list" %}' class='btn btnsecondary'>Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
